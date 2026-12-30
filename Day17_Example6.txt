@@ -1,0 +1,25 @@
+import java.util.Arrays;
+class Solution{
+    public int[] sortedSquares(int[] nums) {
+        int res[]=new int[nums.length];
+        int l=0,r=nums.length-1,k=nums.length-1;
+        while(l<=r){
+            int left=nums[l]*nums[l];
+            int right=nums[r]*nums[r];
+            res[l++]=left;
+            res[r--]=right;
+        }
+        Arrays.sort(res);
+        return res;
+    }
+}
+public class Main{
+  public static void main (String[] args){
+    Solution s=new Solution();
+    int arr[]={-4,-1,0,3,10};
+    int res[]=s.sortedSquares(arr);
+    for(int i:res){
+      System.out.print(i+" ");
+    }
+  }
+}
